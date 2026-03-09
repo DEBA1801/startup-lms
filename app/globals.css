@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+  --muted: #6e6e73;
+  --surface: #ffffff;
+  --line: #d2d2d7;
+  --brand: #0071e3;
+  --brand-hover: #0066cc;
 }
 
 @theme inline {
@@ -12,15 +17,53 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(circle at top, #ffffff 0%, #f5f5f7 58%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "SF Pro Display", "Avenir Next", sans-serif;
+}
+
+::selection {
+  background: #cce5ff;
+}
+
+.section-reveal {
+  animation: sectionReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+.copy-balance {
+  text-wrap: pretty;
+}
+
+.section-divider {
+  height: 1px;
+  width: min(1120px, calc(100% - 3rem));
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent 0%, #d2d2d7 20%, #d2d2d7 80%, transparent 100%);
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
